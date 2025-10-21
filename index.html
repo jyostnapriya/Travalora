@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExploreWorld - Travel Website</title>
+  <!-- Flatpickr CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f9f9f9;
+    }
+    nav {
+      background: #333;
+      padding: 1em;
+      display: flex;
+      justify-content: center;
+      gap: 2em;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    header {
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') no-repeat center center/cover;
+      height: 80vh;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-shadow: 2px 2px 4px #000;
+    }
+    header h1 {
+      font-size: 3rem;
+      text-align: center;
+      background: rgba(0,0,0,0.4);
+      padding: 1em;
+      border-radius: 10px;
+    }
+    section {
+      padding: 2em;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 1em;
+    }
+    .destinations, .packages {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2em;
+      justify-content: center;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 300px;
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+    .card:hover {
+      transform: scale(1.03);
+    }
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .card-content {
+      padding: 1em;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+    form input, form textarea, form button {
+      margin-bottom: 1em;
+      padding: 0.8em;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-family: inherit;
+    }
+    form button {
+      background: #333;
+      color: white;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      padding: 2em;
+      background: #222;
+      color: white;
+    }
+    #booking form {
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+#booking select, #booking label {
+  margin-bottom: 1em;
+  padding: 0.8em;
+}
+.blog-posts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2em;
+  padding: 2em;
+}
+.blog-post img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.blog-post h3 {
+  margin-top: 0.5em;
+  font-size: 1.3em;
+}
+.blog-date {
+  color: #888;
+  font-size: 0.9em;
+  margin-bottom: 0.5em;
+}
+/* Travel Packages Section */
+#packages {
+  background-color: #f4f4f9;
+  padding: 50px 0;
+  text-align: center;
+}
+
+#packages h2 {
+  font-size: 2.5em;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.package-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 0 20px;
+}
+
+.package-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.package-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.package-card h3 {
+  font-size: 1.8em;
+  margin: 20px 0;
+}
+
+.package-card p {
+  font-size: 1em;
+  color: #666;
+  padding: 0 20px 20px;
+}
+
+.package-btn {
+  display: inline-block;
+  background-color: #008CBA;
+  color: white;
+  font-size: 1.1em;
+  padding: 10px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  margin: 20px;
+  transition: background-color 0.3s;
+}
+
+.package-btn:hover {
+  background-color: #005f7a;
+}
+
+.package-card:hover {
+  transform: translateY(-10px);
+}
+
+
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#">Home</a>
+    <a href="#destinations">Destinations</a>
+    <a href="#packages">Packages</a>
+    <a href="#blog">Blog</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- Hero Section -->
+  <header>
+    <h1>Explore the World with Us 🌍</h1>
+  </header>
+
+  <!-- Destinations -->
+  <section id="destinations">
+    <h2>Top Destinations</h2>
+    <div class="destinations">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34" alt="Paris">
+        <div class="card-content">
+          <h3>Paris</h3>
+          <p>The city of lights and love. Explore the Eiffel Tower and more!</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" alt="Bali">
+        <div class="card-content">
+          <h3>Bali</h3>
+          <p>Relax on tropical beaches or dive into lush forests.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTw2RWlJED6z0F0cn2bUbMJ1dx2RY-skTef4w&s" alt="New York">
+        <div class="card-content">
+          <h3>New York</h3>
+          <p>Experience the energy of Times Square and Central Park.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- Travel Packages Section -->
+<section id="packages">
+    <h2>Our Featured Travel Packages</h2>
+    <div class="package-container">
+  
+      <!-- Package 1: Adventure Tour -->
+      <div class="package-card">
+        <img src="https://www.peakadventuretour.com/blog/wp-content/uploads/2018/06/Bungee-Jumping-in-India.jpg" alt="Adventure Tour">
+        <h3>Adventure Tour</h3>
+        <p>Embark on an unforgettable adventure through the breathtaking mountains and wild terrains. Get ready for hiking, wildlife encounters, and scenic views.</p>
+        <a href="#" class="package-btn">Book Now</a>
+      </div>
+  
+      <!-- Package 2: Beach Getaway -->
+      <div class="package-card">
+        <img src="https://www.searanchresort.com/wp-content/uploads/2019/01/local-ocean-view.jpg" alt="Beach Getaway">
+        <h3>Beach Getaway</h3>
+        <p>Relax on pristine sandy beaches, soak in the sunshine, and indulge in luxury resorts by the sea. Perfect for a calming and rejuvenating escape.</p>
+        <a href="#" class="package-btn">Book Now</a>
+      </div>
+  
+      <!-- Package 3: Safari Adventure -->
+      <div class="package-card">
+        <img src="https://cdn.adventure-life.com/11/64/17/Jeep/1300x820.webp" alt="Safari Adventure">
+        <h3>Safari Adventure</h3>
+        <p>Explore the wild and meet Africa's majestic animals up close. From lions to elephants, our safari packages offer once-in-a-lifetime experiences.</p>
+        <a href="#" class="package-btn">Book Now</a>
+      </div>
+  
+    </div>
+  </section>
+  
+
+  
+  <!-- Blog Section -->
+<section id="blog">
+    <h2>Travel Blog</h2>
+    <div class="blog-posts">
+  
+      <div class="blog-post">
+        <img src="https://media.istockphoto.com/id/474185479/photo/barbados.jpg?s=612x612&w=0&k=20&c=CoMAIsVOAPd6IzyrigoQdTn6POtp-OSnMv0cS9AzBzc=" alt="Beach Sunset">
+        <h3>Top 5 Beach Destinations for 2025</h3>
+        <p class="blog-date">Posted on April 15, 2025</p>
+        <p>Looking for that perfect sunny escape? Whether it's the white sands of Maldives or the rugged coastlines of Portugal, we’ve rounded up the top 5 beaches you must visit this year. Tip: Book early for summer!</p>
+      </div>
+  
+      <div class="blog-post">
+        <img src="https://www.reserveamerica.com/articles/wp-content/uploads/2024/07/11174967-1e85-45df-8097-ac30b3bb1c34.jpg" alt="Mountain Hike">
+        <h3>Why Everyone Is Hiking in the Alps</h3>
+        <p class="blog-date">Posted on April 10, 2025</p>
+        <p>From beginner trails to expert climbs, the Alps offer breathtaking views, charming villages, and world-class outdoor adventures. Discover why it's a favorite for travelers seeking nature and adrenaline alike.</p>
+      </div>
+  
+      <div class="blog-post">
+        <img src="https://res.cloudinary.com/hz3gmuqw6/image/upload/c_fill,q_60,w_750,f_auto/molotes-phpOixjMw" alt="Street Food">
+        <h3>Around the World in 10 Street Foods</h3>
+        <p class="blog-date">Posted on April 1, 2025</p>
+        <p>Food is a journey in itself. Tacos in Mexico, Banh Mi in Vietnam, or Churros in Spain — we explore the must-try bites that define street cuisine worldwide. Warning: May cause hunger and wanderlust!</p>
+      </div>
+  
+    </div>
+  </section>
+  
+
+  
+  <!-- Booking Section -->
+<section id="booking">
+    <h2 style="text-align: center;">Book Your Trip</h2>
+    <form id="bookingForm">
+      <input type="text" name="name" placeholder="Your Full Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <select name="destination" required>
+        <option value="">Select Destination</option>
+        <option value="paris">Paris</option>
+        <option value="bali">Bali</option>
+        <option value="new-york">New York</option>
+        <option value="safari">Safari Adventure</option>
+        <option value="maldives">Maldives</option>
+      </select>
+      <label>Travel Dates:</label>
+      <input type="date" name="startDate" required />
+      <input type="date" name="endDate" required />
+      <textarea name="notes" placeholder="Additional requests or notes"></textarea>
+      <button type="submit">Book Now</button>
+    </form>
+  </section>
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <form id="contactForm">
+
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <textarea placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+  <script>
+    // Contact form popup
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+  
+      // Optionally get user name from input
+      const nameInput = contactForm.querySelector("input[type='text']");
+      const name = nameInput ? nameInput.value : "there";
+  
+      alert(`Thanks, ${name}! We’ve received your message and will get back to you soon.`);
+  
+      contactForm.reset();
+    });
+  </script>
+  
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 ExploreWorld. All rights reserved.</p>
+  </footer>
+  <script>
+    const bookingForm = document.getElementById('bookingForm');
+    bookingForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = bookingForm.name.value;
+      const destination = bookingForm.destination.value;
+      alert(`Thanks, ${name}! Your trip to ${destination} has been booked.`);
+      bookingForm.reset();
+    });
+  </script> 
+  <!-- Flatpickr JS -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+  // Attach Flatpickr to the date fields
+  flatpickr("input[name='startDate']", {
+    altInput: true,
+    altFormat: "F j, Y",
+    dateFormat: "Y-m-d",
+    minDate: "today"
+  });
+  flatpickr("input[name='endDate']", {
+    altInput: true,
+    altFormat: "F j, Y",
+    dateFormat: "Y-m-d",
+    minDate: "today"
+  });
+
+  // Booking confirmation popup
+  const bookingForm = document.getElementById('bookingForm');
+  bookingForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const name = bookingForm.name.value;
+    const destination = bookingForm.destination.value;
+    alert(`Thanks, ${name}! Your trip to ${destination} has been booked.`);
+    bookingForm.reset();
+  });
+</script>
+<!-- Flatpickr JS -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+</body>
+</html>
